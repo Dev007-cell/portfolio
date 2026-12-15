@@ -1,0 +1,1158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d16">
+
+<title>Devadevan B | Cybersecurity Portfolio</title>
+<meta name="description" content="Official cybersecurity portfolio of Devadevan . Ethical hacking, Digital forensics,Security research and CTF.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#080d16;
+    --panel:#101a29;
+    --green:#38f5a5;
+    --blue:#38bdf8;
+    --text:#e7edf5;
+    --muted:#91a0b5;
+    --border:rgba(148,163,184,.15);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,sans-serif;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+    radial-gradient(circle at 80% 20%,rgba(56,189,248,.09),transparent 30%),
+    radial-gradient(circle at 15% 55%,rgba(56,245,165,.07),transparent 30%);
+}
+
+a {
+    color:inherit;
+    text-decoration:none;
+}
+
+.container {
+    width:min(1150px,90%);
+    margin:auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:100;
+    background:rgba(8,13,22,.92);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+.nav-inner {
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo {
+    font-family:"JetBrains Mono",monospace;
+    font-size:22px;
+    font-weight:700;
+    color:var(--green);
+}
+
+.logo span {
+    color:white;
+}
+
+.nav-links {
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+.nav-links a {
+    color:var(--muted);
+    font-size:13px;
+    transition:.3s;
+}
+
+.nav-links a:hover {
+    color:var(--green);
+}
+
+.menu-btn {
+    display:none;
+    color:var(--green);
+    font-size:25px;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:130px 0 75px;
+}
+
+.hero-grid {
+    display:grid;
+    grid-template-columns:1.1fr .75fr .85fr;
+    gap:30px;
+    align-items:center;
+}
+
+.terminal-tag {
+    color:var(--green);
+    font:12px "JetBrains Mono",monospace;
+    margin-bottom:22px;
+}
+
+.hero h1 {
+    font-size:clamp(43px,5vw,67px);
+    line-height:1.08;
+    letter-spacing:-3px;
+    margin-bottom:17px;
+}
+
+.hero h1 span {
+    color:var(--green);
+}
+
+.hero h2 {
+    color:var(--blue);
+    font-size:17px;
+    line-height:1.6;
+    margin-bottom:18px;
+}
+
+.hero p {
+    color:var(--muted);
+    line-height:1.9;
+    font-size:14px;
+}
+
+.buttons {
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+    flex-wrap:wrap;
+}
+
+.btn {
+    padding:13px 18px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:700;
+    transition:.3s;
+    display:inline-block;
+}
+
+.btn-primary {
+    background:var(--green);
+    color:#06130e;
+}
+
+.btn-primary:hover {
+    box-shadow:0 0 25px #38f5a566;
+    transform:translateY(-3px);
+}
+
+.btn-outline {
+    border:1px solid var(--border);
+}
+
+.btn-outline:hover {
+    border-color:var(--green);
+    color:var(--green);
+}
+
+/* PROFILE PHOTO */
+
+.photo-container {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+}
+
+.profile-photo {
+    width:250px;
+    height:250px;
+    padding:5px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--green),var(--blue),var(--green));
+    box-shadow:
+        0 0 20px #38f5a555,
+        0 0 65px #38bdf822;
+    animation:glow 4s infinite alternate;
+}
+
+.profile-photo img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    border-radius:50%;
+    border:4px solid var(--bg);
+    display:block;
+}
+
+@keyframes glow {
+    from {
+        box-shadow:0 0 15px #38f5a544;
+    }
+    to {
+        box-shadow:0 0 40px #38f5a588,0 0 70px #38bdf833;
+    }
+}
+
+.photo-name {
+    margin-top:22px;
+    font-size:19px;
+    font-weight:700;
+}
+
+.photo-role {
+    color:var(--green);
+    font:11px "JetBrains Mono",monospace;
+    margin-top:8px;
+}
+
+/* TERMINAL */
+
+.terminal {
+    background:#0c1421;
+    border:1px solid rgba(56,245,165,.3);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 70px #0008;
+}
+
+.terminal-head {
+    padding:14px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.dot {
+    height:9px;
+    width:9px;
+    border-radius:50%;
+    background:#fb7185;
+}
+
+.dot:nth-child(2) { background:#fbbf24; }
+.dot:nth-child(3) { background:var(--green); }
+
+.terminal-title {
+    margin-left:auto;
+    font:10px "JetBrains Mono";
+    color:var(--muted);
+}
+
+.terminal-body {
+    padding:22px 16px;
+    font:11px/2.3 "JetBrains Mono",monospace;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+}
+
+.green { color:var(--green); }
+.blue { color:var(--blue); }
+
+.cursor {
+    animation:blink 1s infinite;
+    color:var(--green);
+}
+
+@keyframes blink {
+    50% { opacity:0; }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding:95px 0;
+}
+
+.section-label {
+    color:var(--green);
+    font:12px "JetBrains Mono",monospace;
+    margin-bottom:12px;
+}
+
+.section-title {
+    font-size:clamp(30px,5vw,43px);
+    letter-spacing:-1.5px;
+    margin-bottom:15px;
+}
+
+.section-desc {
+    color:var(--muted);
+    max-width:650px;
+    line-height:1.8;
+    font-size:14px;
+    margin-bottom:40px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.panel {
+    background:linear-gradient(145deg,#111d2d,#0c1420);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px;
+    transition:.3s;
+}
+
+.panel:hover {
+    border-color:#38f5a555;
+    transform:translateY(-4px);
+}
+
+.panel h3 {
+    font-size:18px;
+    margin-bottom:17px;
+}
+
+.panel p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.info-list {
+    list-style:none;
+}
+
+.info-list li {
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+    color:var(--muted);
+}
+
+.info-list strong {
+    color:var(--text);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.skill-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:24px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.skill-card:hover {
+    border-color:var(--green);
+    transform:translateY(-5px);
+}
+
+.skill-icon {
+    font-size:26px;
+    margin-bottom:15px;
+}
+
+.skill-card h3 {
+    font-size:16px;
+    margin-bottom:10px;
+}
+
+.skill-card p {
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:16px;
+}
+
+.tag {
+    font:10px "JetBrains Mono",monospace;
+    color:var(--green);
+    background:#38f5a510;
+    border:1px solid #38f5a52a;
+    padding:7px 9px;
+    border-radius:4px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.project-card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:27px;
+    transition:.3s;
+}
+
+.project-card:hover {
+    border-color:var(--blue);
+    transform:translateY(-5px);
+}
+
+.project-top {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:24px;
+    font-size:23px;
+}
+
+.project-top span:last-child {
+    color:var(--green);
+    font-size:11px;
+}
+
+.project-card h3 {
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.project-card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.project-link {
+    display:inline-block;
+    margin-top:20px;
+    color:var(--green);
+    font:12px "JetBrains Mono",monospace;
+}
+
+/* EDUCATION */
+
+.timeline {
+    border-left:1px solid #38f5a555;
+    margin-left:8px;
+    padding-left:28px;
+}
+
+.timeline-item {
+    position:relative;
+    margin-bottom:35px;
+}
+
+.timeline-item::before {
+    content:"";
+    position:absolute;
+    left:-34px;
+    top:5px;
+    width:10px;
+    height:10px;
+    background:var(--green);
+    border-radius:50%;
+    box-shadow:0 0 12px var(--green);
+}
+
+.timeline-item h3 {
+    font-size:17px;
+    margin:8px 0;
+}
+
+.timeline-item p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+}
+
+.timeline-item small {
+    color:var(--green);
+    font:11px "JetBrains Mono";
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.contact-links {
+    display:grid;
+    gap:14px;
+}
+
+.contact-item {
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:17px;
+    border-radius:8px;
+    font-size:13px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+    transition:.3s;
+}
+
+.contact-item:hover {
+    border-color:var(--green);
+}
+
+.contact-item strong {
+    color:var(--green);
+    display:block;
+    margin-bottom:6px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top:1px solid var(--border);
+    padding:28px 0;
+    text-align:center;
+    color:var(--muted);
+    font:11px "JetBrains Mono",monospace;
+}
+
+footer span {
+    color:var(--green);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .7s,transform .7s;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .hero-grid {
+        grid-template-columns:1fr 1fr;
+    }
+
+    .hero-intro {
+        grid-column:1/-1;
+    }
+
+    .profile-photo {
+        width:220px;
+        height:220px;
+    }
+}
+
+@media(max-width:800px) {
+    .about-grid,.contact-grid {
+        grid-template-columns:1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .hero {
+        padding-top:125px;
+    }
+}
+
+@media(max-width:600px) {
+    .nav-links {
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:#0c1421;
+        padding:25px;
+        flex-direction:column;
+        gap:22px;
+    }
+
+    .nav-links.active {
+        display:flex;
+    }
+
+    .menu-btn {
+        display:block;
+    }
+
+    .hero-grid {
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-intro {
+        grid-column:auto;
+    }
+
+    .hero p {
+        margin:auto;
+    }
+
+    .buttons {
+        justify-content:center;
+    }
+
+    .skills-grid,.projects-grid {
+        grid-template-columns:1fr;
+    }
+
+    .photo-container {
+        order:2;
+    }
+
+    .terminal {
+        order:3;
+        text-align:left;
+    }
+
+    section {
+        padding:75px 0;
+    }
+
+    .hero h1 {
+        letter-spacing:-2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+<div class="container nav-inner">
+
+<a href="#home" class="logo">DEV<span>_</span></a>
+
+<button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+</nav>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div class="hero-intro reveal">
+
+<div class="terminal-tag">root@dev:~# whoami</div>
+
+<h1>DEV<br><span>DEV.</span></h1>
+
+<h2>Cybersecurity Enthusiast<br>Security Researcher</h2>
+
+<p>
+Exploring the world of cybersecurity, ethical hacking and
+digital forensics .
+
+Passionate about understanding vulnerabilities,
+solving complex security challenges and building
+a safer digital world.
+</p>
+
+<div class="buttons">
+<a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+<a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+
+</div>
+
+<!-- YOUR PROFILE PHOTO -->
+
+<div class="photo-container reveal">
+
+<div class="profile-photo">
+<img src="dev.jpeg"
+alt="Devadevan Cybersecurity Profile Photo">
+</div>
+
+<div class="photo-name">Devadevan</div>
+
+<div class="photo-role">CYBERSECURITY ENTHUSIAST</div>
+
+</div>
+
+<!-- TERMINAL -->
+
+<div class="terminal reveal">
+
+<div class="terminal-head">
+<i class="dot"></i>
+<i class="dot"></i>
+<i class="dot"></i>
+<span class="terminal-title">deva@cyberlab</span>
+</div>
+
+<div class="terminal-body">
+
+<div class="green">┌──(dev㉿cyberlab)-[~]</div>
+<div><span class="green">└─$</span> whoami</div>
+<div class="blue">Devadevan</div>
+
+<br>
+
+<div><span class="green">└─$</span> cat mission.txt</div>
+<div>Learn. Analyze. Secure.</div>
+<div>Think like an attacker.</div>
+<div>Defend like a professional.</div>
+
+<br>
+
+<div><span class="green">└─$</span> ls interests/</div>
+<div class="blue">ethical-hacking/</div>
+<div class="blue">digital-forensics/</div>
+<div class="blue">ctf-challenges/</div>
+
+<br>
+
+<div><span class="green">└─$</span> <span class="cursor">█</span></div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container reveal">
+
+<div class="section-label">// 01. ABOUT ME</div>
+<h2 class="section-title">Behind the keyboard.</h2>
+
+<p class="section-desc">
+Technology, curiosity and cybersecurity drive my journey.
+Every security challenge is an opportunity to learn.
+</p>
+
+<div class="about-grid">
+
+<div class="panel">
+<h3>Who Am I?</h3>
+
+<p>
+I am Devadevan B, a cybersecurity enthusiast interested
+in ethical hacking, penetration testing, digital
+forensics and computer security.
+
+I enjoy experimenting in controlled lab environments,
+analyzing technical problems and learning how systems
+work beneath the surface.
+</p>
+
+<br>
+
+<p>
+My goal is to develop strong technical expertise
+and contribute to a safer digital environment through
+responsible security research.
+</p>
+</div>
+
+<div class="panel">
+<h3>Profile Information</h3>
+
+<ul class="info-list">
+<li><strong>Name:</strong> Devadevan B</li>
+<li><strong>Field:</strong> Cybersecurity</li>
+<li><strong>Focus:</strong> Ethical Hacking & Security Research</li>
+<li><strong>Interests:</strong> CTF, Forensics</li>
+<li><strong>Mission:</strong> Building a Safer Digital World</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container reveal">
+
+<div class="section-label">// 02. TECHNICAL EXPERTISE</div>
+<h2 class="section-title">Skills & Technologies.</h2>
+
+<p class="section-desc">
+Areas of cybersecurity I explore and develop through
+practical learning and hands-on exercises.
+</p>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+<div class="skill-icon">⌘</div>
+<h3>Ethical Hacking</h3>
+<p>Learning security testing methodologies and vulnerability assessment.</p>
+<div class="tags">
+<span class="tag">Penetration Testing</span>
+<span class="tag">OWASP</span>
+</div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">⌨</div>
+<h3>Programming</h3>
+<p>Programming and scripting for automation and security analysis.</p>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">Bash</span>
+</div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">◈</div>
+<h3>Linux & Networking</h3>
+<p>Exploring operating systems, network fundamentals and command-line tools.</p>
+<div class="tags">
+<span class="tag">Linux</span>
+<span class="tag">TCP/IP</span>
+</div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">⌬</div>
+<h3>Digital Forensics</h3>
+<p>Digital evidence examination and forensic investigation.</p>
+<div class="tags">
+<span class="tag">PCAP Analysis</span>
+<span class="tag">Forensics</span>
+</div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">⚙</div>
+<h3>Reverse Engineering</h3>
+<p>Analyzing binary files, program behavior and software internals.</p>
+<div class="tags">
+<span class="tag">ELF</span>
+<span class="tag">Binary Analysis</span>
+</div>
+</div>
+
+<div class="skill-card">
+<div class="skill-icon">⌖</div>
+<h3>CTF & Security Labs</h3>
+<p>Practicing technical problem-solving through cybersecurity challenges.</p>
+<div class="tags">
+<span class="tag">PWN</span>
+<span class="tag">CTF</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container reveal">
+
+<div class="section-label">// 03. PROJECTS & RESEARCH</div>
+<h2 class="section-title">Things I've explored.</h2>
+
+<p class="section-desc">
+Selected practical work and areas of investigation.
+Replace sample descriptions with your actual completed projects.
+</p>
+
+<div class="projects-grid">
+
+<div class="project-card">
+<div class="project-top">
+<span>⌘</span><span>01 / CTF</span>
+</div>
+<h3>Binary Exploitation Research</h3>
+<p>
+Investigating ELF binaries, program behavior,
+memory structures and exploitation concepts
+in controlled CTF environments.
+</p>
+<div class="tags">
+<span class="tag">PWN</span>
+<span class="tag">ELF</span>
+<span class="tag">Python</span>
+</div>
+<a class="project-link" href="#contact">Project details ↗</a>
+</div>
+
+<div class="project-card">
+<div class="project-top">
+<span>◈</span><span>02 / FORENSICS</span>
+</div>
+<h3>Network Packet Analysis</h3>
+<p>
+Exploring packet captures, network traffic,
+protocol behavior and digital forensic investigation.
+</p>
+<div class="tags">
+<span class="tag">PCAP</span>
+<span class="tag">Networking</span>
+</div>
+<a class="project-link" href="#contact">Project details ↗</a>
+</div>
+
+<div class="project-card">
+<div class="project-top">
+<span>⚙</span><span>03 / RESEARCH</span>
+</div>
+<h3>Reverse Engineering Lab</h3>
+<p>
+Examining executable files, identifying strings,
+analyzing references and understanding binary structure.
+</p>
+<div class="tags">
+<span class="tag">Reverse Engineering</span>
+<span class="tag">Linux</span>
+</div>
+<a class="project-link" href="#contact">Project details ↗</a>
+</div>
+
+<div class="project-card">
+<div class="project-top">
+<span>⌨</span><span>04 / DEVELOPMENT</span>
+</div>
+<h3>Security Automation</h3>
+<p>
+Exploring Python scripting for repetitive security
+tasks, technical experiments and workflow automation.
+</p>
+<div class="tags">
+<span class="tag">Python</span>
+<span class="tag">Automation</span>
+</div>
+<a class="project-link" href="#contact">Project details ↗</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container reveal">
+
+<div class="section-label">// 04. EDUCATION & DEVELOPMENT</div>
+<h2 class="section-title">My learning journey.</h2>
+
+<p class="section-desc">
+Academic background and continuous professional development.
+</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<small>ACADEMIC BACKGROUND</small>
+<h3>Cybersecurity Education</h3>
+<p>
+Add your exact degree, institution, current semester
+and study period here.
+</p>
+</div>
+
+<div class="timeline-item">
+<small>HANDS-ON LEARNING</small>
+<h3>CTF & Practical Labs</h3>
+<p>
+Developing practical skills through security challenges,
+lab exercises and technical investigations.
+</p>
+</div>
+
+<div class="timeline-item">
+<small>CONTINUOUS DEVELOPMENT</small>
+<h3>Security Research & Learning</h3>
+<p>
+Exploring new cybersecurity technologies,
+security concepts and responsible research practices.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container reveal">
+
+<div class="section-label">// 05. GET IN TOUCH</div>
+<h2 class="section-title">Let's connect.</h2>
+
+<p class="section-desc">
+Interested in cybersecurity, technical discussions,
+collaborations or learning opportunities? Feel free to connect.
+</p>
+
+<div class="contact-grid">
+
+<div>
+<h3 style="font-size:27px;margin-bottom:15px;">
+Think secure.<br>
+<span style="color:var(--green)">Stay curious.</span>
+</h3>
+
+<p style="color:var(--muted);font-size:14px;line-height:1.9;">
+Always open to learning, sharing knowledge and
+connecting with people in the cybersecurity community.
+</p>
+</div>
+
+<div class="contact-links">
+
+<a class="contact-item" href="mailto:YOUR_EMAIL@example.com">
+<strong>EMAIL</strong>
+YOUR_EMAIL@example.com
+</a>
+
+<a class="contact-item" href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener">
+<strong>GITHUB</strong>
+github.com/YOUR_USERNAME
+</a>
+
+<a class="contact-item" href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" rel="noopener">
+<strong>LINKEDIN</strong>
+linkedin.com/in/YOUR_USERNAME
+</a>
+
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+<p>Designed & Built by <span>DEVA DEVAN</span></p>
+<p style="margin-top:9px;">
+© <span id="year"></span> | Securing Tomorrow, One Byte at a Time.
+</p>
+</div>
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// SCROLL ANIMATION
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
